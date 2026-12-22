@@ -9,7 +9,7 @@ const T=t=>gx(t,g),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 
 /* ---------- صور ---------- */
 const imgs={};let nT=0,nD=0;
-function pic(src){return imgs[src]??=new Promise((ok,no)=>{nT++;let n=0;const go=()=>{const i=new Image();i.decoding='async';i.onload=()=>(prog(),i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=()=>++n<3?setTimeout(go,700*n):(delete imgs[src],no(new Error(src)));i.src=src+(n?'?r='+n:'')};go()})}
+function pic(src){return imgs[src]??=new Promise((ok,no)=>{nT++;let n=0;const go=()=>{const i=new Image();i.decoding='async';i.onload=()=>(prog(),i.decode?Promise.race([i.decode().catch(()=>{}),wait(1200)]):Promise.resolve()).then(()=>ok(i));i.onerror=()=>++n<3?setTimeout(go,700*n):(delete imgs[src],no(new Error(src)));i.src=src+(n?'?r='+n:'')};go()})}
 const prog=()=>{nD++;const e=$('#load span');if(e)e.textContent=Math.min(99,Math.round(nD/Math.max(nT,46)*100))+'%'};
 const plates={};async function plate(k){const [a,b]=await Promise.all([pic(`img/${k}.webp`),pic(`img/${k}-b.webp`)]);return plates[k]={a,b}}
 const seqs={};
