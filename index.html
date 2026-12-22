@@ -3,15 +3,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>if(location.protocol==="http:"&&location.hostname==="alo.thameralshehri.sa")location.replace("https://"+location.host+location.pathname+location.hash)</script>
 <title>انقبلت ولالا؟ · ثامر الشهري</title>
-<meta name="description" content="سويت مقابلة وظيفية ولسا تنتظر الرد. تجربة تفاعلية عن الرد اللي يستاهله كل مرشح.">
+<meta name="description" content="ناس كثير تقابل وما أحد يرد عليها، لا قبول ولا رفض. عش كيف المفروض يوصلك الرد.">
 <meta name="theme-color" content="#120b07">
 <link rel="canonical" href="https://alo.thameralshehri.sa/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_SA"><meta property="og:url" content="https://alo.thameralshehri.sa/">
-<meta property="og:title" content="انقبلت ولالا؟"><meta property="og:description" content="سويت مقابلة وظيفية قبل كم يوم. جوالك يرن الحين، ونتيجتك مع اللي يتصل.">
+<meta property="og:title" content="انقبلت ولالا؟"><meta property="og:description" content="ناس كثير تقابل وما أحد يرد عليها. هنا جوالك يرن. جرب كيف المفروض يوصلك الرد.">
 <meta property="og:image" content="https://alo.thameralshehri.sa/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png" type="image/png"><link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="img/sun.webp" as="image"><link rel="preload" href="fonts/thmanyah-serif-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=9">
 </head><body>
 <main id="app" class="is-home">
   <canvas id="bg" aria-hidden="true"></canvas>
@@ -24,7 +25,7 @@
 
   <section id="home" class="panel" aria-labelledby="ttl">
     <h1 id="ttl">انقبلت ولالا؟</h1>
-    <p class="lead">سويت مقابلة وظيفية قبل كم يوم، ولسا تنتظر الرد. جوالك قدامك، والنتيجة بتوصلك الحين.</p>
+    <p class="lead">ناس كثير تقابل وما أحد يرد عليها، لا قبول ولا رفض. هنا بتعيش كيف المفروض يوصلك الرد.</p>
     <div class="step" id="s1">
       <h2>قبل نبدأ، أنت:</h2>
       <div class="cards"><button type="button" class="card" data-g="m"><img src="img/card-m.webp" alt="" width="360" height="300"><b>مرشح</b></button><button type="button" class="card" data-g="f"><img src="img/card-f.webp" alt="" width="360" height="300"><b>مرشحة</b></button></div>
@@ -44,10 +45,15 @@
 
   <section id="end" class="panel" hidden aria-labelledby="endt">
     <p class="tag" id="endtag"></p>
-    <h2 id="endt">كذا المفروض يوصل الرد</h2>
-    <ul><li><b>بسرعة</b><span id="p1"></span></li><li><b>بسبب واضح</b><span id="p2"></span></li><li><b>بنقطة قوة</b><span id="p3"></span></li><li><b>بخطوة بعدها</b><span id="p4"></span></li></ul>
+    <h2 id="endt">كل مرشح يستاهل رد</h2>
+    <p class="why">كثير من الشركات تقابل وتسكت. واللي ترد، غالبا ترسل رسالة جاهزة بدون سبب. فيبقى الشخص يفكر: وش الغلط فيني؟</p>
+    <p class="why">الرد المحترم ما ياخذ دقايق، ويفرق معه كثير. يعرف وين وقف، ويطور نفسه، ويطلع يحترمك <b>حتى لو الجواب لا</b>.</p>
+    <h3>وش يخلي الرد محترم؟</h3>
+    <ul><li><b>سريع</b><span>خلال أيام، مو أسابيع</span></li><li><b>فيه سبب</b><span>ليش انقبل، أو ليش لا</span></li><li><b>فيه إنصاف</b><span>يذكر الشي اللي أبدع فيه</span></li><li><b>فيه خطوة</b><span>وش يسوي بعدها</span></li></ul>
+    <h3 id="agh">جرب مرة ثانية، والنتيجة بتتغير</h3>
+    <div class="btns two"><button class="btn" type="button" id="ag1"></button><button class="btn alt" type="button" id="ag2"></button></div>
+    <button class="lnk" type="button" id="copy">عندك شركة؟ انسخ الرد كقالب</button>
     <p class="note" id="cnt"></p>
-    <div class="btns"><button class="btn" type="button" id="again">جرب رد ثاني</button><button class="btn alt" type="button" id="copy">انسخ قالب الرد لشركتك</button></div>
     <div class="links"><button class="lnk" type="button" id="share">شارك التجربة</button><a class="lnk" href="https://thameralshehri.sa/">من سوا هذا؟ ثامر الشهري</a></div>
     <p class="fine">تجربة تخيلية. الأسماء والوظائف للتوضيح ولا تمثل عروض وظيفية، والصوت مولد بالذكاء الاصطناعي.</p>
   </section>
@@ -55,5 +61,5 @@
   <div id="rot"><p>لف جوالك بالطول عشان تبدأ التجربة</p></div>
   <noscript><p class="ns">التجربة تحتاج تشغيل JavaScript في المتصفح.</p></noscript>
 </main>
-<script src="data.js?v=6"></script><script src="app.js?v=6"></script>
+<script src="data.js?v=9"></script><script src="app.js?v=9"></script>
 </body></html>

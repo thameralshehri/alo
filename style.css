@@ -94,3 +94,10 @@ h2{font-size:19px;font-weight:500;margin:0 0 12px}
 .ask .sub{font-size:22px;opacity:.75}.sub{padding:0 4px}.sub .meq{background:#efc987;color:#2a1709;border-radius:24px;padding:10px 22px;margin:auto}.sub span{margin:auto}
 .is-home .vig{background:linear-gradient(to top,rgba(14,7,3,.96) 0,rgba(14,7,3,.84) 44%,rgba(14,7,3,.35) 66%,rgba(14,7,3,.2) 100%)}
 h1{font-size:clamp(46px,13.6vw,88px)}@media(max-height:700px){h1{font-size:clamp(42px,13vw,54px)}}
+
+.why{margin:0 auto 12px;max-width:31em;font-size:17.5px;line-height:1.85;text-wrap:pretty}.why b{color:var(--gold)}#end h2{margin-bottom:10px}#end h3{font-size:18px;font-weight:700;margin:10px 0 8px;color:var(--gold)}#end li{padding:8px 2px}.note{margin:14px 0 0}
+.hush .vig{opacity:1;background:rgba(10,5,2,.82)}.hush #cap{top:38vh}
+
+.btns.two{grid-template-columns:1fr 1fr}.btns.two .btn{padding:0 8px}#agh{margin-top:20px;color:var(--ink);font-weight:500}
+.is-end .vig{background:rgba(14,7,3,.8)}#end{-webkit-mask-image:linear-gradient(transparent 0,transparent 14px,#000 74px);mask-image:linear-gradient(transparent 0,transparent 14px,#000 74px)}
+#copy{align-self:center;margin-top:6px}
