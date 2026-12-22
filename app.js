@@ -133,12 +133,12 @@ async function start(){const me=++run,ok=()=>{if(me!==run)throw new Stop()};audi
     /* أيام الانتظار */
     let sk=false;const skp=new Promise(r=>skip.onclick=()=>{sk=true;tap();r()});skip.hidden=false;const w=ms=>Promise.race([wait(ms),skp]);
     move(homeCam(),1400);
-    for(const[k,b,s]of[['day','يوم المقابلة',T('خلصت{|ي} مقابلتك، وقالوا: بنرد عليك')],['night','اليوم الأول',T('كل شوي تشيك{|ين} على الجوال')],['day','اليوم الثاني','ما وصل شي'],[end,'اليوم الثالث',end==='sun'?'وقت المغرب':'بعد العشاء']]){
+    for(const[k,b,s]of[['day','يوم المقابلة',T('خلصت{|ي}، وقالت لك الشركة: بنرد عليك')],['night','اليوم الأول',T('تنتظر{|ين} الرد، وكل شوي تشيك{|ين} على جوالك')],['day','اليوم الثاني','ما وصلك أي رد من الشركة'],[end,'اليوم الثالث',T(end==='sun'?'وقت المغرب، ولسا تنتظر{|ين}':'بعد العشاء، ولسا تنتظر{|ين}')]]){
       if(sk&&k!==end)continue;const f=fade(k,sk?500:900);cap.classList.remove('v');await w(sk?0:350);if(!sk)caption(b,s);await f;await w(1500);ok()}
     if(cur!==end)await fade(end,500);ok();
     skip.hidden=true;cap.classList.remove('v');
     /* لحظة الصمت: هنا توقف قصص كثير */
-    app.classList.add('hush');await wait(500);caption('هنا تنتهي قصص كثيرة','ما أحد يرد، لا قبول ولا رفض');await wait(2700);ok();cap.classList.remove('v');await wait(450);caption('بس هالمرة...','');await wait(1100);ok();cap.classList.remove('v');await wait(400);app.classList.remove('hush');
+    app.classList.add('hush');await wait(500);caption('مرشحين كثير توقف قصتهم هنا','الشركة ما ردت عليهم، لا قبول ولا رفض');await wait(2700);ok();cap.classList.remove('v');await wait(450);caption('بس هالمرة','بيوصلك الرد');await wait(1700);ok();cap.classList.remove('v');await wait(400);app.classList.remove('hush');
     fg.style.filter=end==='night'?'brightness(.86) saturate(.95)':'';
     move(ringCam(),1500);await wait(500);ok();
     if(ch==='call'){show(incoming());ringOn();cta.textContent=T('{ارفع|ارفعي} الجوال')}else{show(lock(true));ding();ringT=setInterval(ding,5000);cta.textContent=T('{ارفع|ارفعي} الجوال')}
@@ -180,7 +180,7 @@ async function call(ok,from=0,again=0){show(live(),true);let hang=false,talk=fal
     clearInterval(tm);const e=clk();tone(480,0,.16,.1);tone(480,.24,.16,.1);talk=false;sub('انتهت المكالمة');$('#hang').style.visibility='hidden';$('#tm').textContent=e;await wait(1300);ok();return true
   }finally{clearInterval(tm);clearInterval(wv);VO.pause()}}
 function finish(){app.className='is-end';$('#endtag').textContent=`${T(S.job)}، ${S.tag}`;
-  const f=g==='f'?'ي':'',odd=acts.hang>1?`قفلت${f} في وجهه مرتين، ومع كذا وصلك الرد. `:acts.del>1?`حذفت${f} الإيميل مرتين، ومع كذا وصلك الرد. `:acts.hang?`قفلت${f} الخط ورجع يتصل. `:acts.no?`ما رديت${f} على المكالمة، والرد وصلك مكتوب. `:'';const n=store.get('seen',[]).length;$('#cnt').textContent=odd+(n>=SCENES.length?'شفت كل الردود، وكل مرشح يستاهل واحد منها.':`شفت${g==='f'?'ي':''} ${n} من ${SCENES.length} ردود. كل مرة يوصلك رد مختلف.`);$('#end').hidden=false;$('#end').scrollTop=0;{const O=ch==='call'?'mail':'call',nm={call:'جرب الاتصال',mail:'جرب الإيميل'},sm={call:'اتصال ثاني',mail:'إيميل ثاني'};for(const[q,k,t]of[['#ag1',O,nm[O]],['#ag2',ch,sm[ch]]]){$(q).dataset.to=k;$(q).textContent=t}}$('#ag1').focus({preventScroll:true})}
+  const f=g==='f'?'ي':'',odd=acts.hang>1?`قفلت${f} المكالمة مرتين، ومع كذا وصلك الرد بالإيميل. `:acts.del>1?`حذفت${f} الإيميل مرتين، ومع كذا وصلك الرد. `:acts.hang?`قفلت${f} المكالمة، ورجع ثامر يتصل عليك. `:acts.no?`ما رديت${f} على المكالمة، والرد وصلك مكتوب. `:'';const n=store.get('seen',[]).length;$('#cnt').textContent=odd+(n>=SCENES.length?'شفت كل الردود العشرة.':`شفت${g==='f'?'ي':''} ${n} من ${SCENES.length} ردود.`);$('#end').hidden=false;$('#end').scrollTop=0;{const O=ch==='call'?'mail':'call',nm={call:'جرب الاتصال',mail:'جرب الإيميل'},sm={call:'اتصال ثاني',mail:'إيميل ثاني'};for(const[q,k,t]of[['#ag1',O,nm[O]],['#ag2',ch,sm[ch]]]){$(q).dataset.to=k;$(q).textContent=t}}$('#ag1').focus({preventScroll:true})}
 function toHome(){run++;ringOff();app.className='is-home';$('#home').hidden=false;$('#end').hidden=true;$('#s1').hidden=false;$('#s2').hidden=true;fi=-1;scr.style.visibility='hidden';mode='';cap.classList.remove('v')}
 let tt;function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('v');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('v'),2200)}
 async function clip(s){try{await navigator.clipboard.writeText(s);return true}catch{const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let r=false;try{r=document.execCommand('copy')}catch{}a.remove();return r}}
@@ -191,7 +191,7 @@ $('#back').onclick=()=>{$('#s1').hidden=false;$('#s2').hidden=true};
 $('#nm').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 for(const q of['#ag1','#ag2'])$(q).onclick=e=>{ch=e.currentTarget.dataset.to;tap();start()};
 $('#copy').onclick=async()=>{const t=`الموضوع: ${T(S.head)}\n\nأهلا [اسم المرشح]،\n\n${T(S.lead)}\n\nسبب القرار: ${T(S.why)}\n\nأقوى شي عندك: ${T(S.good)}\n\nشي يقويك أكثر: ${T(S.grow)}\n\nالخطوة الجاية: ${T(S.next)}\n\nشكرا على وقتك وثقتك.\n[اسمك]`;toast(await clip(t)?'انتسخ القالب، عدل عليه وأرسله':'ما قدرنا ننسخ من هذا المتصفح')};
-$('#share').onclick=async()=>{const u='https://alo.thameralshehri.sa/';if(navigator.share){try{await navigator.share({title:'انقبلت ولالا؟',text:'ناس كثير تقابل وما أحد يرد عليها. هنا جوالك يرن. جرب كيف المفروض يوصلك الرد.',url:u});return}catch(e){if(e.name==='AbortError')return}}toast(await clip(u)?'انتسخ الرابط':u)};
+$('#share').onclick=async()=>{const u='https://alo.thameralshehri.sa/';if(navigator.share){try{await navigator.share({title:'انقبلت ولالا؟',text:'كثير من الباحثين عن عمل يسوون مقابلة وظيفية وما يوصلهم رد من الشركة. جرب كيف المفروض يوصلك الرد.',url:u});return}catch(e){if(e.name==='AbortError')return}}toast(await clip(u)?'انتسخ الرابط':u)};
 scr.addEventListener('wheel',e=>e.stopPropagation(),{passive:true});
 size();Object.assign(cam,homeCam());plate('sun').then(()=>{requestAnimationFrame(tick);app.classList.add('rdy')},()=>toast('تعذر تحميل المشهد، حدث الصفحة'));
 if(location.hash==='#dbg')window.__r={get s(){return S},set(i){store.set('bag',[i])},cam,get fi(){return fi},set fi(v){fi=v},get seq(){return seq}};
