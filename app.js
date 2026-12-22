@@ -18,12 +18,12 @@ function loadSeq(g){return seqs[g]??=(async()=>{const m=await(await fetch(`img/$
   const [hold,rest]=await Promise.all([pic(`img/${g}/hold.webp`),pic(`img/${g}/rest.webp`),w(),w(),w(),w(),w(),w()]);return{m,fr,hold,rest}})().catch(e=>{delete seqs[g];throw e})}
 
 /* ---------- كاميرا ورسم ---------- */
-const cam={z:1,x:.5,y:.4},to={...cam};let camA=null,px=0,py=0,mx=0,my=0,cur='sun',nxt=null,mix=0,blur=0,fi=-1,bob=0,dirty=true,shake=0;
+const cam={z:1,x:.5,y:.4},to={...cam};let camA=null,camR=null,px=0,py=0,mx=0,my=0,cur='sun',nxt=null,mix=0,blur=0,fi=-1,bob=0,dirty=true,shake=0;
 function size(){W=app.clientWidth;H=app.clientHeight;D=Math.min(devicePixelRatio||1,2);for(const c of[bg,fg]){c.width=Math.round(W*D);c.height=Math.round(H*D)}if(mode==='held')Object.assign(cam,heldCam())}
 addEventListener('resize',size);
 if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 function view(){const s=Math.max(W,H)*cam.z*1.015;let x=W/2-(cam.x+px*.014)*s,y=H/2-(cam.y+py*.010+bob)*s;return{s,x:cl(x,W-s,0),y:cl(y,H-s,0)}}
-function move(p,ms){const f={z:cam.z,x:cam.x,y:cam.y,b:blur},t0=performance.now();ms=RM?1:ms;return new Promise(r=>{camA=n=>{const t=cl((n-t0)/ms,0,1),k=io(t);cam.z=f.z*Math.pow(p.z/f.z,k);cam.x=lerp(f.x,p.x,k);cam.y=lerp(f.y,p.y,k);if('b'in p)blur=lerp(f.b,p.b,k);if(t===1){camA=null;r()}}})}
+function move(p,ms){const f={z:cam.z,x:cam.x,y:cam.y,b:blur},t0=performance.now();ms=RM?1:ms;return new Promise(r=>{camR&&camR();camR=r;camA=n=>{const t=cl((n-t0)/ms,0,1),k=io(t);cam.z=f.z*Math.pow(p.z/f.z,k);cam.x=lerp(f.x,p.x,k);cam.y=lerp(f.y,p.y,k);if('b'in p)blur=lerp(f.b,p.b,k);if(t===1){camA=null;r()}}})}
 const homeCam=()=>W>H?{z:1,x:.5,y:.36,b:0}:{z:1.0,x:.5,y:.5,b:0};
 function quadOf(i){return seq.m.f[i].c}
 const ctr=q=>[(q[0]+q[2]+q[4]+q[6])/4,(q[1]+q[3]+q[5]+q[7])/4];
